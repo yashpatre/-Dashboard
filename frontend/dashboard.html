@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Futuristic UI</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script src="https://kit.fontawesome.com/a2e0e6ad98.js" crossorigin="anonymous"></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar glass">
+      <div class="logo"><h2>DataPro</h2></div>
+      <ul class="menu">
+        <li class="active"><i class="fas fa-home"></i><span>Dashboard</span></li>
+        <li><i class="fas fa-upload"></i><span>Upload Excel</span></li>
+        <li><i class="fas fa-chart-line"></i><span>Analyse Data</span></li>
+        <li><i class="fas fa-history"></i><span>History</span></li>
+        <li><i class="fas fa-brain"></i><span>AI Insights</span></li>
+        <li><i class="fas fa-comment-dots"></i><span>Chat with File</span></li>
+        <li><i class="fas fa-cogs"></i><span>Settings</span></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="navbar glass">
+        <button id="toggle-btn"><i class="fas fa-bars"></i></button>
+        <div class="user-details">
+          <span id="username">John Doe</span>
+          <img src="https://i.pravatar.cc/40" alt="Avatar">
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <section id="dashboard-section" class="tab-content active">
+        <h1>Welcome to your Futuristic Dashboard</h1>
+        <p>Choose an option from the sidebar to begin exploring your data-driven insights.</p>
+      </section>
+
+      <section id="upload-section" class="tab-content">
+        <h2>Upload Excel</h2>
+        <input type="file" id="excelFile" accept=".xlsx" />
+        <br/><br/>
+        <div id="charts-container" class="charts-grid"></div>
+      </section>
+
+      <section id="analyse-section" class="tab-content">
+        <h2>Uploaded Excel Data</h2>
+        <div id="excel-table-container"></div>
+        <button id="downloadPdfBtn">Download All Charts as PDF</button>
+      </section>
+
+      <!-- History Section -->
+<section id="history-section" class="tab-content">
+  <h2>Your Upload History</h2>
+  <div id="history-list"></div>
+</section>
+
+
+    </main>
+  </div>
+</body>
+</html>
